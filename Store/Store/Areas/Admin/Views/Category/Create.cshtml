@@ -1,0 +1,81 @@
+﻿@model Store.Models.Category
+@{
+    ViewBag.Title = "Thêm Danh Mục";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+
+    // Lấy danh sách danh mục hiện tại để hiển thị bảng thống kê bên dưới
+    var existingCategories = ViewBag.Categories as List<Store.Models.Category> ?? new List<Store.Models.Category>();
+}
+
+<h2 style="color: var(--mau-go, #8B4513); margin-bottom: 20px;">
+    <i class="fa fa-tag"></i> THÊM DANH MỤC MỚI
+</h2>
+
+<div style="display: flex; gap: 40px; flex-wrap: wrap;">
+
+    <div style="flex: 1; min-width: 300px;">
+        <div style="background: #fdfdfd; padding: 25px; border-radius: 8px; border: 1px solid #eee;">
+            <h4 style="margin-top: 0; color: var(--mau-chu-dam, #3D2B1F); border-bottom: 2px solid var(--mau-go, #8B4513); padding-bottom: 10px; margin-bottom: 20px;">
+                Nhập thông tin
+            </h4>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @* Nếu là trang Edit, cần thêm ID ẩn *@
+                @* @Html.HiddenFor(m => m.CategoryID) *@
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 5px;">Tên Danh mục (*):</label>
+                    @Html.TextBoxFor(m => m.CategoryName, new { @class = "form-control", required = "required", placeholder = "Ví dụ: Kinh Tế, Lịch Sử,..." })
+                    @Html.ValidationMessageFor(m => m.CategoryName, "", new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="btn-passion" style="width: 100%; padding: 12px; font-weight: bold; background: var(--mau-go, #8B4513);">
+                    <i class="fa fa-save"></i> LƯU DANH MỤC
+                </button>
+                <a href="@Url.Action("Index")" class="btn-passion" style="width: 100%; margin-top: 10px; background: #999; display: block; text-align: center;">
+                    <i class="fa fa-arrow-left"></i> Quay lại
+                </a>
+            }
+        </div>
+    </div>
+
+    <div style="flex: 1; min-width: 350px;">
+        <h4 style="color: var(--mau-chu-dam, #3D2B1F); border-bottom: 2px solid #ddd; padding-bottom: 10px; margin-top: 0;">
+            Danh sách hiện có (@existingCategories.Count())
+        </h4>
+
+        <table class="table" style="width: 100%; background: white; border: 1px solid #eee; border-radius: 4px; overflow: hidden;">
+            <thead style="background: #f8f9fa;">
+                <tr>
+                    <th style="padding: 10px;">ID</th>
+                    <th style="padding: 10px;">Tên Danh mục</th>
+                    <th style="padding: 10px;">Số lượng sách</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in existingCategories.Take(5))
+                {
+                    <tr>
+                        <td style="padding: 10px;">@item.CategoryID</td>
+                        <td style="padding: 10px;">@item.CategoryName</td>
+                        <td style="padding: 10px; text-align: center;">
+                            <span style="background: var(--mau-do-dam, #c0392b); color: white; padding: 2px 8px; border-radius: 12px; font-size: 12px;">
+                                @item.Product.Count()
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div style="margin-top: 15px; text-align: right;">
+            <a href="@Url.Action("Index", "Category")" style="color: var(--mau-go, #8B4513); font-weight: bold;">
+                Xem tất cả &rarr;
+            </a>
+        </div>
+    </div>
+
+</div>

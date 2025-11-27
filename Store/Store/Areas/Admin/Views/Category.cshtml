@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Store.Models.Category>
+@{ Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; }
+
+<h2>QUẢN LÝ DANH MỤC</h2>
+<table class="table">
+    <tr>
+        <th>Tên danh mục</th>
+        <th>Số lượng sách</th>
+        <th>Thao tác</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.CategoryName</td>
+            <td>
+                <span class="badge" style="background:var(--mau-go); color:white; padding:3px 8px; border-radius:4px;">
+                    @item.Product.Count()
+                </span>
+            </td>
+            <td>
+                <a href="@Url.Action("Edit", new { id = item.CategoryID })">Sửa</a> |
+                <a href="@Url.Action("Delete", new { id = item.CategoryID })" onclick="return confirm('Xóa danh mục này?');">Xóa</a>
+            </td>
+        </tr>
+    }
+</table>

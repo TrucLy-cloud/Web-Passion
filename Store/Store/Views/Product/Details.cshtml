@@ -1,0 +1,153 @@
+﻿@model Store.Models.Product
+@{ ViewBag.Title = Model.ProductName; }
+@{ Layout = "~/Views/Shared/_Layout.cshtml";}
+
+
+<div class="container" style="margin-top: 30px; display:flex; gap:30px;">
+    <div style="flex: 1;">
+        <img src="@(Model.ProductImage ?? "/Content/images/no-image.jpg")" style="width:100%; border-radius:8px; box-shadow:var(--shadow);" />
+    </div>
+    <div style="flex: 2;">
+        <h1 style="color: var(--mau-chu-dam);">@Model.ProductName</h1>
+        <h3 style="color: var(--mau-do-dam);">Giá: @string.Format("{0:0,0} đ", Model.ProductPrice)</h3>
+
+        <p>
+            <strong>Tác giả:</strong>
+            @foreach (var a in Model.Author)
+            {<span>@a.AuthorName, </span>}
+        </p>
+        <p><strong>Nhà xuất bản:</strong> @(Model.Publisher != null ? Model.Publisher.PublisherName : "Đang cập nhật")</p>
+        <p><strong>Tồn kho:</strong> @Model.StockQuantity</p>
+
+        <div style="margin: 20px 0;">
+            <a href="@Url.Action("AddToCart", "Cart", new { id = Model.ProductID })" class="btn-passion">
+                <i class="fa fa-shopping-cart"></i> Đặt Mua Ngay
+            </a>
+        </div>
+
+        <hr />
+        <h4>Giới thiệu nội dung:</h4>
+        <div>@Html.Raw(Model.ProductDescription)</div>
+    </div>
+</div>
+
+
+
+<hr style="border-top: 2px solid var(--mau-go); margin: 40px 0;" />
+
+<div class="row">
+    <div style="width: 60%; float:left; padding-right:20px;">
+        <h3>ĐÁNH GIÁ TỪ KHÁCH HÀNG</h3>
+        @{
+            var reviews = ViewBag.Reviews as List<Store.Models.Review>;
+        }
+
+        @if (reviews == null || reviews.Count == 0)
+        {
+            <p>Chưa có đánh giá nào. Hãy là người đầu tiên nhận xét!</p>
+        }
+        else
+        {
+            foreach (var r in reviews)
+            {
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid var(--mau-go);">
+                    <div style="display:flex; justify-content:space-between;">
+                        <strong>@r.Customer.CustomerName</strong>
+                        <span style="color:#777; font-size:12px;">@r.ReviewDate.ToString("dd/MM/yyyy")</span>
+                    </div>
+
+                    <div style="margin: 5px 0;">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= r.Rating)
+                            {<i class="fa fa-star star-static"></i> }
+                            else
+                            { <i class="fa fa-star star-grey"></i>}
+                        }
+                    </div>
+                    <p style="margin:0;">@r.Comment</p>
+                </div>
+            }
+        }
+    </div>
+
+    <div style="width: 35%; float:right; background: #fff; padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: var(--shadow);">
+        <h4 style="text-align:center;">VIẾT ĐÁNH GIÁ CỦA BẠN</h4>
+
+        @if (Session["User"] == null)
+        {
+            <div class="alert alert-warning">Vui lòng <a href="@Url.Action("Login","Account")">Đăng nhập</a> để đánh giá.</div>
+        }
+        else if (ViewBag.CanReview == false)
+        {
+            <div class="alert alert-danger">
+                <i class="fa fa-lock"></i> Bạn cần mua sản phẩm này trước khi đánh giá.
+            </div>
+        }
+        else
+        {
+            // Form đánh giá
+            using (Html.BeginForm("SubmitReview", "Review", FormMethod.Post))
+            {
+                <input type="hidden" name="ProductID" value="@Model.ProductID" />
+
+                <div class="rating-css">
+                    <div class="star-icon">
+                        <input type="radio" value="5" name="Rating" id="rating5" checked>
+                        <label for="rating5" class="fa fa-star"></label>
+
+                        <input type="radio" value="4" name="Rating" id="rating4">
+                        <label for="rating4" class="fa fa-star"></label>
+
+                        <input type="radio" value="3" name="Rating" id="rating3">
+                        <label for="rating3" class="fa fa-star"></label>
+
+                        <input type="radio" value="2" name="Rating" id="rating2">
+                        <label for="rating2" class="fa fa-star"></label>
+
+                        <input type="radio" value="1" name="Rating" id="rating1">
+                        <label for="rating1" class="fa fa-star"></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <textarea name="Comment" class="form-control" rows="4" placeholder="Chia sẻ cảm nhận của bạn về cuốn sách này..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-passion" style="width:100%;">Gửi đánh giá</button>
+            }
+        }
+    </div>
+    <div style="clear:both;"></div>
+</div>
+
+<footer style="margin-top: 50px; padding: 30px 0; background-color: #333; color: #fff; text-align: center;">
+    <div class="container">
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--mau-go); margin-bottom: 15px;">Về Chúng Tôi</h4>
+                <p style="margin: 5px 0; font-size: 14px;">Cửa hàng sách trực tuyến passion</p>
+                <p style="margin: 5px 0; font-size: 14px;">Cung cấp tri thức và niềm đam mê đọc sách.</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--mau-go); margin-bottom: 15px;">Liên Hệ</h4>
+                <p style="margin: 5px 0; font-size: 14px;"><i class="fa fa-map-marker"></i> Địa chỉ: 123 Đường Sách, TP. Tri Thức</p>
+                <p style="margin: 5px 0; font-size: 14px;"><i class="fa fa-envelope"></i> Email: info@passionstore.vn</p>
+                <p style="margin: 5px 0; font-size: 14px;"><i class="fa fa-phone"></i> Điện thoại: (012) 345-6789</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--mau-go); margin-bottom: 15px;">Kết Nối</h4>
+                <a href="#" style="color: #fff; margin-right: 10px; font-size: 18px;"><i class="fa fa-facebook-square"></i></a>
+                <a href="#" style="color: #fff; margin-right: 10px; font-size: 18px;"><i class="fa fa-instagram"></i></a>
+                <a href="#" style="color: #fff; margin-right: 10px; font-size: 18px;"><i class="fa fa-twitter-square"></i></a>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 10px; border-top: 1px solid #555;">
+            <p style="margin: 0; font-size: 12px;">&copy; @DateTime.Now.Year Cửa hàng sách Passion. Bảo lưu mọi quyền.</p>
+        </div>
+    </div>
+</footer>

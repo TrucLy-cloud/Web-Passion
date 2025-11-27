@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Passion Bookstore</title>
+
+    <link href="~/Content/Site.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar" style="background:var(--mau-chu-dam); color:var(--mau-kem); text-align:center; padding:5px; font-size:13px; position:fixed; top:0; width:100%; z-index:1001;">
+        🎉 Chào mừng đến với Passion! Miễn phí vận chuyển cho đơn hàng từ 250.000đ!
+    </div>
+
+    <header class="site-header">
+        <div class="container header-flex">
+
+            <div class="logo">
+                <a href="@Url.Action("Index", "Home")">📚 PASSION</a>
+            </div>
+
+            <div class="search-box">
+                @using (Html.BeginForm("Index", "Product", FormMethod.Get))
+                {
+                    <input type="text" name="search" placeholder="Tìm sách..." value="@Request.QueryString["search"]">
+                    <button type="submit"><i class="fa fa-search"></i></button>
+                }
+            </div>
+
+            <div class="nav-links">
+
+                <a href="@Url.Action("Index", "Home")">Trang chủ</a>
+                <a href="@Url.Action("Index", "Product")">Sách</a>
+
+                <a href="@Url.Action("Index", "Cart")" style="position:relative;">
+                    <i class="fa fa-shopping-cart"></i> Giỏ hàng
+                    @{
+                        // DÒNG FIX LỖI: Truy cập Session qua HttpContext.Current
+                        var cart = System.Web.HttpContext.Current.Session["Cart"] as List<Store.Models.CartItem>;
+                        // Tính tổng số lượng (sử dụng null-conditional operator '?' để tránh lỗi nếu cart null)
+                        var count = cart?.Sum(x => x.Quantity) ?? 0;
+                    }
+                    <span class="cart-badge" style="position:absolute; top:-8px; right:-10px; background:red; color:white; font-size:11px; padding:2px 6px; border-radius:50%;">
+                        @count
+                    </span>
+                </a>
+
+                @if (Session["User"] != null)
+                {
+                    <div class="user-dropdown">
+                        <span style="cursor:pointer; font-weight:bold;">
+                            <i class="fa fa-user-circle"></i> @(Session["CustomerName"] ?? Session["Username"])
+                        </span>
+
+                        <div class="dropdown-menu">
+                            @if (Session["Role"] != null && Session["Role"].ToString().Trim() == "A")
+                            {
+                                <a href="/Admin/Dashboard" style="color:var(--mau-do-dam); font-weight:bold;">
+                                    <i class="fa fa-shield-alt"></i> Trang Quản Trị
+                                </a>
+                                <hr style="margin:5px 0; border:0; border-top:1px solid #eee;">
+                            }
+
+                            <a href="@Url.Action("Profile", "Account")"><i class="fa fa-id-card"></i> Hồ sơ</a>
+                            <a href="@Url.Action("History", "Order")"><i class="fa fa-history"></i> Lịch sử mua</a>
+
+                            <a href="@Url.Action("Logout", "Account")" onclick="return confirm('Bạn muốn đăng xuất?');">
+                                <i class="fa fa-sign-out-alt"></i> Đăng xuất
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")"><i class="fa fa-user"></i> Đăng nhập</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="min-height: 600px; padding-top: 20px;">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        @RenderBody()
+    </div>
+
+    <footer style="background:var(--mau-chu-dam); color:white; padding:40px 0; text-align:center; margin-top:50px;">
+        <div class="container">
+            <p>&copy; @DateTime.Now.Year - Passion Bookstore. All rights reserved.</p>
+            <p style="font-size:13px; color:#ccc;">Địa chỉ: 828 Đường Sách, TP.HCM | Hotline: 1900 1234</p>
+        </div>
+    </footer>
+
+    <script src="~/Scripts/passion.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

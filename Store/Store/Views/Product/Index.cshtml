@@ -1,0 +1,97 @@
+﻿@model IEnumerable<Store.Models.Product>
+@{
+    ViewBag.Title = "Cửa hàng sách";
+    Layout = "~/Views/Shared/L1.cshtml";
+ 
+    var categories = ViewBag.Categories as List<Store.Models.Category>;
+}
+
+<div style="display: flex; gap: 30px; margin-top: 30px;">
+
+    <div style="width: 250px; flex-shrink: 0;">
+        <div style="background: white; border-radius: var(--border-radius); box-shadow: var(--shadow); overflow: hidden;">
+
+            <h3 style="background: var(--mau-nen-header); color: var(--mau-kem); padding: 15px; margin: 0; font-size: 18px; font-weight: bold;">
+                <i class="fa fa-list-alt"></i> DANH MỤC SÁCH
+            </h3>
+
+            <ul style="list-style: none; padding: 0; margin: 0;">
+
+                <li>
+                    <a href="@Url.Action("Index", "Product")"
+                       style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #eee; color: var(--mau-chu-dam); transition: 0.2s; background: @(ViewBag.SelectedCat == 0 ? "#f9f9f9" : "white");">
+                        <span style="font-weight: @(ViewBag.SelectedCat == 0 ? "bold" : "normal");"><i class="fa fa-book"></i> Tất cả sách</span>
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+                </li>
+
+                @if (categories != null)
+                {
+                    foreach (var cat in categories)
+                    {
+                        <li>
+                            <a href="@Url.Action("Index", "Product", new { categoryID = cat.CategoryID })"
+                               style="display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #eee; color: var(--mau-chu-dam); transition: 0.2s; background: @(ViewBag.SelectedCat == cat.CategoryID ? "#f9f9f9" : "white");">
+
+                                <span style="font-weight: @(ViewBag.SelectedCat == cat.CategoryID ? "bold" : "normal");">
+                                    <i class="fa fa-caret-right" style="color: var(--mau-go);"></i> @cat.CategoryName
+                                </span>
+
+                                <span style="font-size: 12px; color: #888;"></span>
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div style="flex: 1;">
+
+        <div style="margin-bottom: 20px;">
+            <h2 style="color: var(--mau-chu-dam); border-bottom: 3px solid var(--mau-go); padding-bottom: 5px;">
+                @if (ViewBag.SelectedCat > 0)
+                {<span>SÁCH THEO DANH MỤC</span> }
+                else
+                { <span>TẤT CẢ SÁCH</span>}
+            </h2>
+        </div>
+
+        @if (Model.Count() == 0)
+        {
+            <div class="alert alert-warning" style="padding:15px; background:#fff3cd; color:#856404; border-radius:4px;">
+                Không tìm thấy sách nào phù hợp với yêu cầu của bạn.
+            </div>
+        }
+        else
+        {
+            <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+                @foreach (var item in Model)
+                {
+                    <div class="product-card" style="display: flex; flex-direction: column; height: 100%;">
+
+                        <a href="@Url.Action("Details", "Product", new { id = item.ProductID })">
+                            <img src="@(item.ProductImage ?? "/Content/images/no-image.png")" style="width: 100%; height: 200px; object-fit: cover; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+                        </a>
+
+                        <div class="card-body" style="padding: 15px; flex: 1; display: flex; flex-direction: column;">
+                            <a href="@Url.Action("Details", "Product", new { id = item.ProductID })"
+                               style="font-weight: bold; color: var(--mau-chu-dam); min-height: 40px; margin-bottom: 5px;">
+                                @item.ProductName
+                            </a>
+
+                            <div style="color: var(--mau-do-dam); font-weight: bold; font-size: 16px; margin-top: auto;">
+                                @string.Format("{0:0,0} đ", item.ProductPrice)
+                            </div>
+
+                            <a href="@Url.Action("AddToCart", "Cart", new { id = item.ProductID })"
+                               class="btn-passion" style="width: 100%; margin-top: 10px; text-align: center;">
+                                <i class="fa fa-cart-plus"></i> Thêm vào giỏ
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

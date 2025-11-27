@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Nhà Sách Passion</title>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="passion-header">
+        <div class="container">
+            <div class="logo">
+                <a href="@Url.Action("Index","Home")">PASSION BOOKSTORE</a>
+            </div>
+
+            <div class="user-menu">
+                <a href="@Url.Action("Index", "Cart")">
+                    <i class="fa fa-shopping-cart"></i> Giỏ hàng
+                </a>
+
+                @if (Session["User"] != null)
+                {
+                    <div class="dropdown">
+                        <span>Xin chào, @Session["FullName"] <i class="fa fa-user"></i></span>
+                        <div class="dropdown-content">
+                            <a href="@Url.Action("Profile", "Account")">Hồ sơ khách hàng</a>
+                            <a href="@Url.Action("History", "Order")">Lịch sử giao dịch</a>
+                            <a href="@Url.Action("Logout", "Account")">Đăng xuất</a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")">Đăng nhập</a>
+                    <a href="@Url.Action("Register", "Account")">Đăng ký</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <div class="container body-content">
+        @RenderBody()
+    </div>
+
+    <footer style="background-color: var(--mau-chu-dam); color: var(--mau-kem); padding: 20px;">
+        <p>&copy; 2025 - Passion Bookstore</p>
+    </footer>
+</body>
+</html>

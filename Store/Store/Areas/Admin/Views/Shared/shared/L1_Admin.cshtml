@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Admin - Passion Bookstore</title>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.ckeditor.com/4.20.0/standard/ckeditor.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar">
+            <h3 style="text-align:center; color:var(--mau-kem);">ADMIN PASSION</h3>
+            <div style="text-align:center; padding-bottom:20px; border-bottom:1px solid #555;">
+                <i class="fa fa-user-shield fa-3x"></i><br />
+                Xin chào, @Session["FullName"]
+            </div>
+
+            <a href="@Url.Action("Index", "Dashboard")"><i class="fa fa-home"></i> Tổng quan</a>
+            <a href="@Url.Action("Index", "Category")"><i class="fa fa-list"></i> Quản lý Danh mục</a>
+            <a href="@Url.Action("Index", "Product")"><i class="fa fa-book"></i> Quản lý Sách</a>
+            <a href="@Url.Action("Index", "Order")"><i class="fa fa-shopping-cart"></i> Quản lý Đơn hàng</a>
+            <a href="@Url.Action("Logout", "Account", new { area = "" })"><i class="fa fa-sign-out-alt"></i> Đăng xuất</a>
+        </div>
+
+        <div class="admin-content">
+            @if (TempData["Success"] != null)
+            {<div class="alert alert-success">@TempData["Success"]</div>}
+            @if (TempData["Error"] != null)
+            {<div class="alert alert-danger">@TempData["Error"]</div>}
+
+            <div style="background:white; padding:20px; border-radius:8px; box-shadow:var(--shadow);">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+    <script src="~/Scripts/passion.js"></script>
+</body>
+</html>

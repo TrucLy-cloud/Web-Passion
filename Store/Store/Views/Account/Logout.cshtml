@@ -1,0 +1,11 @@
+﻿@model Store.Models.Customer
+
+@{ ViewBag.Title = "Đăng xuất"; }
+
+<div style="text-align:center; padding: 50px;">
+    <h1 style="color: var(--mau-go);">ĐĂNG XUẤT THÀNH CÔNG</h1>
+    <p>Cảm ơn bạn đã ghé thăm Passion Bookstore.</p>
+    <br />
+    <a href="@Url.Action("Login", "Account")" class="btn-passion">Đăng nhập lại</a>
+    <a href="@Url.Action("Index", "Home")" class="btn-passion" style="background:#777;">Về trang chủ</a>
+</div>

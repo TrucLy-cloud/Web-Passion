@@ -1,0 +1,86 @@
+﻿@model Store.Models.Product
+@{
+    ViewBag.Title = "Thêm Sản Phẩm Mới";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+
+}
+
+<h2 style="color: var(--mau-go, #8B4513); margin-bottom: 20px;">
+    <i class="fa fa-plus-circle"></i> THÊM SÁCH MỚI
+</h2>
+
+@using (Html.BeginForm("Create", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+
+        <div style="flex: 3; min-width: 400px;">
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label style="font-weight: bold;">Tên sách (*)</label>
+                @Html.TextBoxFor(m => m.ProductName, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(m => m.ProductName, "", new { @class = "text-danger" })
+            </div>
+
+            <div style="display: flex; gap: 20px;">
+                <div class="form-group" style="flex: 1; margin-bottom: 15px;">
+                    <label style="font-weight: bold;">Giá bán (*)</label>
+                    @Html.TextBoxFor(m => m.ProductPrice, new { @class = "form-control", type = "number", required = "required" })
+                    @Html.ValidationMessageFor(m => m.ProductPrice, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group" style="flex: 1; margin-bottom: 15px;">
+                    <label style="font-weight: bold;">Số lượng tồn</label>
+                    @Html.TextBoxFor(m => m.StockQuantity, new { @class = "form-control", type = "number", required = "required" })
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 20px;">
+                <div class="form-group" style="flex: 1; margin-bottom: 15px;">
+                    <label style="font-weight: bold;">Nhà xuất bản</label>
+                    @Html.DropDownList("PublisherID", null, "--- Chọn NXB ---", new { @class = "form-control" })
+                </div>
+                <div class="form-group" style="flex: 1; margin-bottom: 15px;">
+                    <label style="font-weight: bold;">Danh mục sách</label>
+                    @Html.DropDownList("CategoryID", null, "--- Chọn Danh mục ---", new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label style="font-weight: bold;">Mô tả chi tiết</label>
+                <textarea name="ProductDescription" id="Description" class="form-control" rows="8">@Model.ProductDescription</textarea>
+                <script>CKEDITOR.replace('Description');</script>
+            </div>
+
+        </div>
+
+        <div style="flex: 1; min-width: 250px;">
+            <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eee;">
+                <h4 style="color: var(--mau-chu-dam, #3D2B1F); border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+                    Ảnh bìa
+                </h4>
+
+                @{
+                    string imageUrl = (Model != null && !string.IsNullOrEmpty(Model.ProductImage)) ? Model.ProductImage : "/Content/images/no-image.png";
+                }
+                <label style="font-weight: bold; margin-bottom: 5px;">Preview:</label>
+                <img src="@imageUrl" id="image-preview" style="width: 100%; height: auto; border-radius: 4px; margin-bottom: 10px; border: 2px solid var(--mau-go);" />
+
+                <div class="form-group">
+                    <label style="font-weight: normal; color:#555;">Chọn file:</label>
+                    <input type="file" name="ImageFile" id="ImageFile" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; text-align: right;">
+        <a href="@Url.Action("Index", "Product")" class="btn-passion" style="background: #777;">
+            <i class="fa fa-arrow-left"></i> Hủy
+        </a>
+        <button type="submit" class="btn-passion" style="background: var(--mau-go);">
+            <i class="fa fa-save"></i> LƯU SẢN PHẨM
+        </button>
+    </div>
+}

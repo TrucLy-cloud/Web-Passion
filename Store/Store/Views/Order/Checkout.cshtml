@@ -1,0 +1,116 @@
+﻿@model Store.Models.Customer
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/L1.cshtml"; ; 
+}
+
+<div style="margin-bottom: 50px;">
+
+    <h2 style="color: var(--mau-chu-dam, #3D2B1F); border-bottom: 2px solid var(--mau-go, #8B4513); padding-bottom: 10px; margin-bottom: 30px;">
+        THÔNG TIN VẬN CHUYỂN
+    </h2>
+
+    <div style="display:flex; gap:40px; flex-wrap:wrap; margin-bottom: 60px;">
+
+        <div style="flex:1; min-width:300px;">
+            @using (Html.BeginForm())
+            {
+                <div style="background:white; padding:20px; border-radius:8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <div class="form-group" style="margin-bottom:15px;">
+                        <label style="font-weight:bold;">Người nhận:</label>
+                        <input type="text" value="@Model.CustomerName" class="form-control" readonly style="background:#eee; width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;" />
+                    </div>
+                    <div class="form-group" style="margin-bottom:15px;">
+                        <label style="font-weight:bold;">Số điện thoại:</label>
+                        <input type="text" value="@Model.CustomerPhone" class="form-control" readonly style="background:#eee; width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;" />
+                    </div>
+                    <div class="form-group" style="margin-bottom:20px;">
+                        <label style="font-weight:bold;">Địa chỉ giao hàng (*):</label>
+                        <textarea name="AddressDelivery" class="form-control" rows="4" required style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;">@Model.CustomerAddress</textarea>
+                    </div>
+                    <button type="submit" class="btn-passion" style="width:100%; padding:12px; font-weight:bold; font-size:16px; background-color: var(--mau-go, #8B4513); color: white; border: none; border-radius: 4px; cursor: pointer;">
+                        XÁC NHẬN ĐẶT HÀNG
+                    </button>
+                </div>
+            }
+        </div>
+
+        <div style="flex:1; background:var(--mau-trang-nha, #fff9f0); padding:20px; border-radius:8px; min-width:300px; border: 1px solid #ddd;">
+            <h3 style="margin-top:0; color:var(--mau-go, #8B4513);">Đơn hàng của bạn</h3>
+            @{
+                var cart = Session["Cart"] as List<Store.Models.CartItem>;
+            }
+            @if (cart != null)
+            {
+                <div style="max-height: 300px; overflow-y: auto;">
+                    @foreach (var item in cart)
+                    {
+                        <div style="display:flex; justify-content:space-between; margin-bottom:10px; border-bottom:1px dashed #ccc; padding-bottom:5px;">
+                            <span>@item.Quantity x @item.ProductName</span>
+                            <span style="font-weight:bold;">@string.Format("{0:0,0} đ", item.Total)</span>
+                        </div>
+                    }
+                </div>
+                <h3 style="text-align:right; color:var(--mau-do-dam, #c0392b); margin-top: 20px; border-top: 2px solid #ccc; padding-top: 10px;">
+                    Tổng: @string.Format("{0:0,0} đ", cart.Sum(x => x.Total))
+                </h3>
+            }
+        </div>
+    </div>
+
+</div>
+
+<footer style="background-color: var(--mau-chu-dam, #3D2B1F); color: #F5F5DC; padding: 50px 0 20px; margin-top: 50px; border-top: 5px solid var(--mau-go, #8B4513); border-radius: 8px;">
+    <div class="container" style="padding: 0 20px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px;">
+
+            <div style="flex: 1; min-width: 250px;">
+                <h3 style="color: var(--mau-go, #8B4513); margin-bottom: 20px; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #666; display: inline-block; padding-bottom: 5px;">
+                    Về Passion Bookstore
+                </h3>
+                <p style="line-height: 1.6; color: #ccc; font-size: 14px;">
+                    Nơi lan tỏa niềm đam mê đọc sách. Chúng tôi cam kết mang đến những cuốn sách chất lượng nhất, giúp bạn mở mang tri thức và nuôi dưỡng tâm hồn.
+                </p>
+                <div style="margin-top: 20px;">
+                    <a href="#" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" style="color: #fff; font-size: 20px;"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div style="flex: 1; min-width: 200px;">
+                <h3 style="color: var(--mau-go, #8B4513); margin-bottom: 20px; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #666; display: inline-block; padding-bottom: 5px;">
+                    Hỗ trợ khách hàng
+                </h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;"><a href="@Url.Action("Index","Home")" style="color: #ccc; text-decoration: none;">Trang chủ</a></li>
+                    <li style="margin-bottom: 10px;"><a href="@Url.Action("Index","Product")" style="color: #ccc; text-decoration: none;">Sản phẩm mới</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: #ccc; text-decoration: none;">Chính sách đổi trả</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: #ccc; text-decoration: none;">Hướng dẫn mua hàng</a></li>
+                </ul>
+            </div>
+
+            <div style="flex: 1; min-width: 250px;">
+                <h3 style="color: var(--mau-go, #8B4513); margin-bottom: 20px; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #666; display: inline-block; padding-bottom: 5px;">
+                    Liên hệ
+                </h3>
+                <p style="margin-bottom: 10px; color: #ccc;">
+                    <i class="fa-solid fa-location-dot" style="width: 20px; color: var(--mau-go, #8B4513);"></i>
+                    828 Đường Sách, TP.HCM
+                </p>
+                <p style="margin-bottom: 10px; color: #ccc;">
+                    <i class="fa-solid fa-envelope" style="width: 20px; color: var(--mau-go, #8B4513);"></i>
+                    contact@passionbook.com
+                </p>
+                <p style="margin-bottom: 10px; color: #ccc;">
+                    <i class="fa-solid fa-phone" style="width: 20px; color: var(--mau-go, #8B4513);"></i>
+                    1900 1234
+                </p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: #888;">
+            &copy; @DateTime.Now.Year - Passion Bookstore. All rights reserved.
+        </div>
+    </div>
+</footer>

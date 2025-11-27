@@ -1,0 +1,105 @@
+﻿@model IEnumerable<Store.Models.Order>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/L1_Admin.cshtml";
+}
+
+<div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="border-left: 5px solid var(--mau-go); padding-left: 10px; color: var(--mau-chu-dam);">
+        QUẢN LÝ ĐƠN HÀNG
+    </h2>
+    <div style="font-size: 16px;">
+        Tổng số đơn: <strong>@Model.Count()</strong>
+    </div>
+</div>
+
+<div class="card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); overflow-x: auto;">
+    @if (Model == null || Model.Count() == 0)
+    {
+        <div class="alert alert-warning" style="text-align: center;">
+            Chưa có đơn hàng nào trong hệ thống.
+        </div>
+    }
+    else
+    {
+        <table class="table" style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #f8f9fa; text-align: left; border-bottom: 2px solid #ddd;">
+                    <th style="padding: 12px;">Mã Đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th style="text-align: center;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr style="border-bottom: 1px solid #eee; transition: 0.2s;" onmouseover="this.style.background='#f9f9f9'" onmouseout="this.style.background='white'">
+                        <td style="padding: 12px; font-weight: bold; color: #555;">
+                            #@item.OrderID
+                        </td>
+
+                        <td>
+                            <div style="font-weight: bold; color: var(--mau-chu-dam);">@item.Customer.CustomerName</div>
+                            <div style="font-size: 13px; color: #777;">
+                                <i class="fa fa-phone"></i> @item.Customer.CustomerPhone
+                            </div>
+                        </td>
+
+                       
+
+                        <td style="color: var(--mau-do-dam); font-weight: bold; font-size: 15px;">
+                            @string.Format("{0:0,0} đ", item.TotalAmount)
+                        </td>
+
+                        <td>
+                            @{
+                                string statusColor = "#777"; 
+                                string statusLabel = item.OrderStatus;
+
+                                if (item.OrderStatus == "Pending")
+                                {
+                                    statusColor = "#f39c12"; 
+                                    statusLabel = "Chờ xử lý";
+                                }
+                                else if (item.OrderStatus == "Processing")
+                                {
+                                    statusColor = "#3498db"; 
+                                    statusLabel = "Đang đóng gói";
+                                }
+                                else if (item.OrderStatus == "Shipped")
+                                {
+                                    statusColor = "#2980b9"; 
+                                    statusLabel = "Đang giao";
+                                }
+                                else if (item.OrderStatus == "Completed")
+                                {
+                                    statusColor = "#27ae60"; 
+                                    statusLabel = "Hoàn thành";
+                                }
+                                else if (item.OrderStatus == "Cancelled")
+                                {
+                                    statusColor = "#c0392b"; 
+                                    statusLabel = "Đã hủy";
+                                }
+                            }
+                            <span style="background-color: @statusColor; color: white; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold;">
+                                @statusLabel
+                            </span>
+                        </td>
+
+                        <td style="text-align: center;">
+                            <a href="@Url.Action("Details", new { id = item.OrderID })" class="btn-passion" style="padding: 6px 12px; font-size: 13px; text-decoration: none;">
+                                <i class="fa fa-eye"></i> Chi tiết
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+

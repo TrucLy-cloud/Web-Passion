@@ -1,0 +1,246 @@
+﻿/* Biến CSS (CSS Variables) */
+:root {
+    --mau-go: #8B4513;
+    --mau-kem: #F5F5DC;
+    --mau-chu-dam: #3D2B1F;
+    --mau-nen-header: #A0522D;
+    --mau-trang-nha: #fff9f0;
+    --mau-do-dam: #c0392b;
+    --shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Các kiểu dáng chung cho toàn bộ trang */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--mau-trang-nha);
+    color: var(--mau-chu-dam);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.main-content {
+    flex: 1;
+    min-height: 600px;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* ==================== Header ==================== */
+
+.top-bar {
+    background: var(--mau-chu-dam);
+    color: white;
+    text-align: center;
+    padding: 8px;
+    position: relative;
+    width: 100%;
+    z-index: 1001;
+}
+
+.site-header {
+    background: var(--mau-nen-header);
+    padding: 15px 0;
+    /* QUAN TRỌNG: position: relative giúp header cuộn theo trang, không dính chặt */
+    position: relative;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+    color: white;
+    top: 0;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* CSS cho ô tìm kiếm đẹp hơn */
+.search-box {
+    display: flex;
+    align-items: center;
+}
+
+    .search-box input {
+        padding: 8px 15px;
+        border-radius: 20px 0 0 20px; /* Bo góc trái */
+        border: none;
+        width: 300px;
+        outline: none;
+        height: 36px; /* Chiều cao cố định */
+    }
+
+    .search-box button {
+        border: none;
+        background: white;
+        color: var(--mau-nen-header);
+        padding: 0 15px;
+        border-radius: 0 20px 20px 0; /* Bo góc phải */
+        cursor: pointer;
+        height: 36px; /* Bằng chiều cao input */
+        transition: 0.3s;
+    }
+
+        .search-box button:hover {
+            background: #eee;
+            color: var(--mau-go);
+        }
+
+/* Menu */
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.user-dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    color: black;
+    width: 200px;
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    padding: 10px 0;
+    z-index: 1100;
+}
+
+.user-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+}
+
+    .dropdown-menu a:hover {
+        background: #eee;
+    }
+
+/* ==================== Các thành phần chung khác ==================== */
+
+.btn-passion {
+    background: var(--mau-go);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+    .btn-passion:hover {
+        background: #7C3A00;
+    }
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+}
+
+.alert-warning {
+    background: #fff3cd;
+    color: #664d03;
+    border-color: #ffecb5;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border-color: #badbcc;
+}
+
+.alert-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border-color: #f5c2c7;
+}
+
+.star-static {
+    color: gold;
+}
+
+.star-grey {
+    color: #ccc;
+}
+
+.rating-css .star-icon input {
+    display: none;
+}
+
+.rating-css .star-icon label {
+    font-size: 24px;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s ease-in-out;
+}
+
+    .rating-css .star-icon label:hover,
+    .rating-css .star-icon label:hover ~ label,
+    .rating-css .star-icon input:checked ~ label {
+        color: gold;
+    }
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}

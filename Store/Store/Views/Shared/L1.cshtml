@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Passion Bookstore</title>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-flex">
+            <a href="@Url.Action("Index", "Home")" class="logo" style="text-decoration:none;">📚 PASSION</a>
+
+            <div class="search-box">
+                @using (Html.BeginForm("Index", "Product", FormMethod.Get, new { style = "display:flex; width:100%;" }))
+                {
+                    <input type="text" name="search" placeholder="Tìm sách..." value="@Request.QueryString["search"]">
+                    <button type="submit"><i class="fa fa-search"></i></button>
+                }
+            </div>
+
+            <div class="nav-links">
+                <a href="@Url.Action("Index", "Product")">Sản Phẩm</a>
+                <a href="@Url.Action("Index", "Cart")" style="position:relative;">
+                    <i class="fa fa-shopping-cart"></i>
+                    @{
+                        var cart = System.Web.HttpContext.Current?.Session?["Cart"] as List<Store.Models.CartItem>;
+                        var count = cart?.Sum(x => x.Quantity) ?? 0;
+                    }
+                    <span class="cart-badge" style="position:absolute; top:-8px; right:-10px; background:red; color:white; font-size:11px; padding:2px 6px; border-radius:50%;">
+                        @count
+                    </span>
+                </a>
+                @if (Session["User"] != null)
+                {
+                    <div class="user-dropdown">
+                        <span style="cursor:pointer; font-weight:bold;"><i class="fa fa-user-circle"></i> @Session["CustomerName"]</span>
+                        <div class="dropdown-menu">
+                            @if (Session["Role"]?.ToString().Trim() == "A")
+                            {<a href="/Admin/Dashboard">Trang Admin</a> <hr />}
+                            <a href="@Url.Action("History", "Order")">Lịch sử mua hàng</a>
+                            <a href="@Url.Action("Logout", "Account")" onclick="return confirm('Bạn muốn đăng xuất?');">Đăng xuất</a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login", "Account")">Đăng nhập</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+
+    <div class="container" style="min-height: 600px; flex: 1; padding-top: 20px;">
+        @if (TempData["Success"] != null)
+        {<div class="alert alert-success">@TempData["Success"]</div>}
+        @if (TempData["Error"] != null)
+        {<div class="alert alert-danger">@TempData["Error"]</div>}
+    </div>
+
+    <footer style="background: var(--mau-chu-dam); color: var(--mau-kem); padding: 50px 0 20px; margin-top: 50px; border-top: 5px solid var(--mau-go);">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px;">
+                <div style="flex: 1; min-width: 250px;">
+                    <h3 style="color: var(--mau-go, #8B4513); margin-bottom: 20px; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #666; display: inline-block; padding-bottom: 5px;">
+                        Về Passion Bookstore
+                    </h3>
+                    <p style="line-height: 1.6; color: #ccc; font-size: 14px;">
+                        Nơi lan tỏa niềm đam mê đọc sách. Chúng tôi cam kết mang đến những cuốn sách chất lượng nhất, giúp bạn mở mang tri thức và nuôi dưỡng tâm hồn.
+                    </p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" style="color: #fff; margin-right: 15px; font-size: 20px;"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" style="color: #fff; font-size: 20px;"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <h3 style="color: var(--mau-go, #8B4513); margin-bottom: 20px; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #666; display: inline-block; padding-bottom: 5px;">
+                        Hỗ trợ khách hàng
+                    </h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="@Url.Action("Index","Home")" style="color: #ccc; text-decoration: none;">Trang chủ</a></li>
+                        <li style="margin-bottom: 10px;"><a href="@Url.Action("Index","Product")" style="color: #ccc; text-decoration: none;">Sản phẩm mới</a></li>
+                    </ul>
+                </div>
+                <div style="flex: 1; min-width: 250px;">
+                    <h3 style="color: var(--mau-go, #8B4513); margin-bottom: 20px; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #666; display: inline-block; padding-bottom: 5px;">
+                        Liên hệ
+                    </h3>
+                    <p style="margin-bottom: 10px; color: #ccc;">
+                        <i class="fa-solid fa-location-dot" style="width: 20px; color: var(--mau-go, #8B4513);"></i>
+                        828 Đường Sách, TP.HCM
+                    </p>
+                    <p style="margin-bottom: 10px; color: #ccc;">
+                        <i class="fa-solid fa-envelope" style="width: 20px; color: var(--mau-go, #8B4513);"></i>
+                        contact@passionbook.com
+                    </p>
+                    <p style="margin-bottom: 10px; color: #ccc;">
+                        <i class="fa-solid fa-phone" style="width: 20px; color: var(--mau-go, #8B4513);"></i>
+                        1900 1234
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/Scripts/JS1.js"></script>
+</body>
+</html>

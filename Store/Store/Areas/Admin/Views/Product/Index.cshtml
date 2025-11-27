@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Store.Models.Product>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/L1_Admin.cshtml";
+    <link href="~/Content/ProductAd.css" rel="stylesheet" />
+}
+
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h3 class="page-title" style="margin: 0;">DANH SÁCH SÁCH</h3>
+    <a href="@Url.Action("Create")" class="btn-create">
+        <i class="fa fa-plus"></i> Thêm sách mới
+    </a>
+</div>
+
+<div class="table-container">
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th class="text-center" style="width: 50px;">ID</th>
+                <th style="width: 100px;">Hình ảnh</th>
+                <th>Tên sách</th>
+                <th>Giá bán</th>
+                <th class="text-center">Tồn kho</th>
+                <th>Nhà xuất bản</th>
+                <th class="text-center" style="width: 180px;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-center">@item.ProductID</td>
+                    <td>
+                        <img src="@item.ProductImage" style="width: 60px; height: 80px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;" />
+                    </td>
+                    <td class="fw-bold">@item.ProductName</td>
+                    <td style="color: #d35400; font-weight: 600;">
+                        @String.Format("{0:N0} đ", item.ProductPrice)
+                    </td>
+                    <td class="text-center">
+                        @if (item.StockQuantity > 0)
+                        {
+                            <span>@item.StockQuantity</span>
+                        }
+                        else
+                        {
+                            <span style="color: red; font-size: 12px;">Hết hàng</span>
+                        }
+                    </td>
+                    <td>
+                        <span class="user-badge">
+                            @(item.Publisher != null ? item.Publisher.PublisherName : "Chưa rõ")
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <a href="@Url.Action("Edit", new { id = item.ProductID })" class="btn-edit">
+                            <i class="fa fa-edit"></i> Sửa
+                        </a>
+
+                        <a href="@Url.Action("Delete", new { id = item.ProductID })" class="btn-delete" onclick="return confirm('Bạn có chắc muốn xóa sách này không?');">
+                            <i class="fa fa-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Store.Models.Customer>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/L1_Admin.cshtml";
+}
+<h2 style="margin-bottom: 20px;">DANH SÁCH KHÁCH HÀNG</h2>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Họ và tên</th>
+                <th>Tên đăng nhập</th>
+                <th>Số điện thoại</th>
+                <th>Địa chỉ</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.CustomerID</td>
+                    <td style="font-weight: bold; color: var(--mau-chu-dam);">
+                        @item.CustomerName
+                    </td>
+                    <td>
+                        <span style="background: #eee; padding: 2px 6px; border-radius: 4px; font-family: monospace;">
+                            @item.Username
+                        </span>
+                    </td>
+                    <td>@item.CustomerPhone</td>
+                    <td>@item.CustomerAddress</td>
+                    <td>
+                        <a href="@Url.Action("Delete", new { id = item.CustomerID })"
+                           onclick="return confirm('Bạn có chắc muốn xóa tài khoản này? (Chỉ xóa được nếu chưa mua hàng)')"
+                           class="btn-passion" style="background: #e74c3c; padding: 5px 10px; font-size: 12px;">
+                            <i class="fa fa-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+

@@ -1,0 +1,57 @@
+﻿
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/L1.cshtml";
+}
+<div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; ">
+
+    <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px;">
+
+        <h2 style="text-align: center; color: var(--mau-go); margin-bottom: 30px; text-transform: uppercase;">Đăng Nhập</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger" style="font-size: 14px; text-align: center; padding: 10px;">
+                <i class="fa-solid fa-triangle-exclamation"></i> @ViewBag.Error
+            </div>
+        }
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success" style="font-size: 14px; text-align: center; padding: 10px;">
+                <i class="fa-solid fa-check"></i> @TempData["Success"]
+            </div>
+        }
+
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        {
+            <div style="margin-bottom: 20px;">
+                <label style="font-weight: bold; color: var(--mau-chu-dam);">Tài khoản</label>
+                <div style="position: relative;">
+                    <i class="fa-solid fa-user" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #999;"></i>
+                    <input type="text" name="username" required placeholder="Nhập username..."
+                           style="width: 100%; padding: 12px 12px 12px 35px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="font-weight: bold; color: var(--mau-chu-dam);">Mật khẩu</label>
+                <div style="position: relative;">
+                    <i class="fa-solid fa-lock" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #999;"></i>
+                    <input type="password" name="password" required placeholder="Nhập mật khẩu..."
+                           style="width: 100%; padding: 12px 12px 12px 35px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-passion" style="width: 100%; padding: 12px; font-size: 16px; font-weight: bold; text-transform: uppercase;">
+                Đăng nhập
+            </button>
+        }
+
+        <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+            <span style="color: #666;">Chưa có tài khoản?</span>
+            <a href="@Url.Action("Register")" style="color: var(--mau-go); font-weight: bold;">Đăng ký ngay</a>
+        </div>
+    </div>
+</div>
+
